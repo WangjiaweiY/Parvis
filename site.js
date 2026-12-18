@@ -34,11 +34,14 @@ const tabs = () =>
         `<a href="#${key}" ${key === (Object.hasOwn(names(), route()) ? route() : "docs") ? 'aria-current="page"' : ""}>${name}</a>`,
     )
     .join("");
-const versionInfo = () => t("版本信息", "Version info");
+const release = "https://github.com/WangjiaweiY/Parvis/releases/tag/v1.0.1";
+const assets =
+  "https://github.com/WangjiaweiY/Parvis/releases/download/v1.0.1/";
+const versionInfo = () => t("下载 Parvis", "Download Parvis");
 function shell() {
   document.documentElement.lang = en ? "en" : "zh-CN";
   $("#head").innerHTML =
-    `${brand}<nav id="links">${tabs()}</nav><button id="lang">${icon("Globe")}${t("EN", "中文")}</button><button class="btn dark compact" data-version>${icon("Monitor")}${versionInfo()}</button><button id="menu" aria-expanded="false" aria-controls="links" aria-label="${t("菜单", "Menu")}">${icon("Menu")}</button>`;
+    `${brand}<nav id="links">${tabs()}</nav><button id="lang">${icon("Globe")}${t("EN", "中文")}</button><button class="btn dark compact" data-version>${icon("Download")}${versionInfo()}</button><button id="menu" aria-expanded="false" aria-controls="links" aria-label="${t("菜单", "Menu")}">${icon("Menu")}</button>`;
   $("#foot").innerHTML =
     `<div>${brand}<a href="#about">${labName()}</a><small>${access()}</small></div><div>${tabs()}</div><div><a href="#privacy">${t("数据与隐私", "Data & privacy")}</a><a href="#feedback">${t("问题反馈", "Feedback")}</a>${external(tcga, t("切片来源 · TCGA", "Slide source · TCGA"))}<a href="icons-license.txt" download="icons-license.txt">Lucide Icons</a></div>`;
   $("#lang").onclick = () => {
@@ -64,11 +67,32 @@ document.addEventListener("click", (e) => {
     scrollTo(0, 0);
 });
 function openVersion() {
+  const mac = [
+    "Apple",
+    "macOS · Apple Silicon",
+    "Parvis-arm64.dmg",
+    "150.5 MiB",
+    t("临时签名，未经 Apple 公证", "Ad hoc signed, not notarized"),
+  ];
+  const windows = [
+    "Windows",
+    "Windows 10/11 · x64",
+    "Parvis-Setup-x64.exe",
+    "134.9 MiB",
+    t("安装包未签名", "Unsigned installer"),
+  ];
+  const packages = /Win/.test(navigator.platform)
+    ? [windows, mac]
+    : [mac, windows];
   $("dialog").innerHTML =
-    `<form method="dialog"><button aria-label="${t("关闭", "Close")}">${icon("X")}</button></form><small>PARVIS / V1.0.0</small><h2 id="dl-title">${t("科研版", "Research edition")}</h2><p>${t("公开下载尚未开放。新版安装包准备好后，我们会在这里提供下载。", "Public downloads are not available yet. New installers will be listed here when ready.")}</p><div class="binary">${icon("Apple")} macOS · Apple Silicon</div><div class="binary">${icon("Windows")} Windows 10/11 · x64</div><p>${access()}</p><a class="btn dark" href="#updates">${names().updates}${icon("ArrowRight")}</a>`;
-  $("dialog a").onclick = () => $("dialog").close();
+    `<form method="dialog"><button aria-label="${t("关闭", "Close")}">${icon("X")}</button></form><small>PARVIS / V1.0.1 · RESEARCH PREVIEW</small><h2 id="dl-title">${versionInfo()}</h2><p>${t("请选择电脑系统。升级前请备份工作空间并完全退出旧版。", "Choose your desktop platform. Back up your workspace and quit the previous version before upgrading.")}</p>
+  ${packages.map(([i, name, file, size, note]) => `<a class="binary" href="${assets}${file}" aria-label="${t("下载", "Download")} ${file}">${icon(i)}<div><strong>${name}</strong><small>${size} · ${note}</small></div>${icon("Download")}</a>`).join("")}
+  <div class="support"><a href="${assets}SHA256SUMS.txt">SHA-256</a><a href="${assets}THIRD-PARTY-NOTICES.txt">${t("第三方许可", "Notices")}</a><a href="${assets}ThirdParty-Sources.zip">${t("依赖源码", "Library sources")}</a></div>
+  <p>${access()} ${t("模型调用可能发送局部图像和上下文，使用前请确认数据授权。", "Model calls may send image crops and context. Use authorized data only.")}</p>
+  ${external(release, t("查看 GitHub 发布页", "View GitHub release"))}`;
   $("dialog").showModal();
 }
+
 $("dialog").onclick = (e) => {
   const r = e.currentTarget.getBoundingClientRect();
   if (
@@ -116,8 +140,8 @@ function home() {
     [
       t("现在可以公开下载吗？", "Is the download public?"),
       t(
-        "暂未开放。新版安装包准备好后，官网将提供 Apple 芯片 Mac 和 Windows x64 版本。",
-        "Not yet. New builds for Apple Silicon and Windows x64 will be available here when ready.",
+        "可以。点击「下载 Parvis」，选择 Apple 芯片 Mac 或 Windows x64 安装包，无需 GitHub 账号。",
+        "Yes. Choose your Apple Silicon Mac or Windows x64 installer under Download Parvis. No GitHub account is needed.",
       ),
       "docs",
     ],
@@ -129,9 +153,9 @@ function home() {
     `<a class="lab" href="#about">${icon("Landmark")}${labName()}</a>
  <h1>Parvis</h1><h2>${t("让 <em>AI</em> 与你一起阅片", "Read slides with <em>AI</em>")}</h2>
  <p>${t("在同一个数字病理工作空间，与 AI 共同探索全切片、勾画组织边界、复查每一处标注。", "A desktop workspace for digital pathology. Explore whole slides, trace regions and review changes with AI.")}</p>
- <div class="buttons"><button class="btn dark" data-version>${icon("Monitor")}${versionInfo()}</button>
+ <div class="buttons"><button class="btn dark" data-version>${icon("Download")}${versionInfo()}</button>
  <button id="play" class="btn">${icon("CirclePlay")}${t("观看演示", "Watch demo")}</button></div>
- <div class="meta"><a href="#updates">v1.0.0 ${t("科研版", "Research edition")}</a><b>·</b><button data-version>macOS & Windows ${icon("ArrowUpRight")}</button></div>`;
+ <div class="meta"><a href="#updates">v1.0.1 ${t("科研预览版", "Research Preview")}</a><b>·</b><button data-version>macOS & Windows ${icon("ArrowUpRight")}</button></div>`;
   const features = [
     [
       "ScanLine",
@@ -392,7 +416,7 @@ function pageContent(key) {
   } else if (key === "about") {
     body = `<div class="copy"><h3>Northwest University · Xi’an, China</h3><p>${t("西北大学智能信息处理学术团队（NWU-IPMI）自 2006 年起开展多模态信息处理研究，研究方向涵盖医学健康等交叉领域。", "Since 2006, NWU-IPMI has studied multimodal information processing and its applications in areas including healthcare.")}</p>${external(lab, t("学院团队介绍", "University team profile"))}<h3>${t("我们为什么做 Parvis", "Why Parvis")}</h3><p>${t("在病理研究中，一条轮廓背后有许多次观察和取舍。我们希望研究者能回到 AI 看过的位置，检查每一次修改，并保留自己的判断。", "An outline reflects many observations and decisions. Parvis lets researchers return to the fields AI inspected, examine each proposed change and decide what to keep.")}</p><a href="#research">${names().research} →</a><h3>${t("图像与演示", "Image credits")}</h3><p>${t("本站切片取自 The Cancer Genome Atlas 的 TCGA-COAD 项目，样本 TCGA-3L-AA1B-01Z-00-DX1。示例轮廓只演示操作，不作为病理真值。", "Images come from The Cancer Genome Atlas project TCGA-COAD, slide TCGA-3L-AA1B-01Z-00-DX1. Demonstration outlines are not ground truth.")}</p>${external(tcga, "TCGA-COAD")}</div>`;
   } else if (key === "updates") {
-    body = `<div class="copy"><h3>v1.0.0 · ${t("科研版", "Research edition")}</h3><img src="desktop.jpg" alt="Parvis"><p>${t("打开本地或 SSH 远程切片，自由手绘、编辑和导出标注。可在同一会话中请 AI 自主观察、提出轮廓并复查，按权限确认修改，通过任务记录回放观察过程。", "Open local and remote slides over SSH, draw freehand and export annotations. Ask AI to explore, propose contours and review them in the same conversation. Approve edits and revisit the observation log.")}</p><button class="btn dark" data-version>${versionInfo()}</button></div>`;
+    body = `<div class="copy"><h3>v1.0.1 · ${t("科研预览版", "Research Preview")}</h3><p>${t("首个公开下载版本。两端均使用原生编译的 Agent 核心模块，提供安装包校验值和第三方许可。", "First public download. Both platforms use native Agent modules and include links to installer checksums and third-party notices.")}</p><button class="btn dark" data-version>${versionInfo()}</button><h3>v1.0.0 · ${t("科研版", "Research edition")}</h3><img src="desktop.jpg" alt="Parvis"><p>${t("打开本地或 SSH 远程切片，自由手绘、编辑和导出标注。可在同一会话中请 AI 自主观察、提出轮廓并复查，按权限确认修改，通过任务记录回放观察过程。", "Open local and remote slides over SSH, draw freehand and export annotations. Ask AI to explore, propose contours and review them in the same conversation. Approve edits and revisit the observation log.")}</p></div>`;
   } else {
     const rows = guide(),
       index = rows.findIndex((r) => r[0] === key),

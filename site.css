@@ -1304,3 +1304,34 @@ details[open] summary:after {
     font-size: 16px;
   }
 }
+dialog .binary {
+  width: 100%;
+  gap: 14px;
+  font-size: 15px;
+}
+.binary i:last-child {
+  margin-left: auto;
+  font-size: 20px;
+}
+.binary i:last-child svg {
+  fill: none;
+}
+dialog .support {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--rose);
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+dialog .support a {
+  width: auto;
+}
+dialog p {
+  font-size: 14px;
+}
+dialog > a:last-child {
+  font-size: 14px;
+  font-weight: 550;
+}
