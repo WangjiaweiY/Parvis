@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parvis · 西北大学 IPMI 实验室</title>
+    <meta
+      name="description"
+      content="西北大学 IPMI 实验室开发的数字病理桌面工作空间。与 AI 共同阅片、绘制标注、复查边界，适用于科研与教学。"
+    />
+    <meta
+      property="og:title"
+      content="Parvis · IPMI Lab, Northwest University"
+    />
+    <meta
+      property="og:description"
+      content="A shared workspace for digital pathology research. 让 AI 与你一起阅片。"
+    />
+    <meta property="og:image" content="desktop.jpg" />
+    <link rel="icon" href="parvis.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <header><div class="wrap" id="head"></div></header>
+    <main>
+      <section id="product">
+        <div class="hero">
+          <div class="wrap split">
+            <div id="intro"></div>
+            <div class="scope">
+              <div class="orbit"></div>
+              <div class="ticks"></div>
+              <div class="micro"><img src="field.jpg" alt="TCGA-COAD" /></div>
+              <svg class="measure" viewBox="0 0 500 500" aria-hidden="true">
+                <g stroke="#a7738d" stroke-width="1" fill="none">
+                  <path d="M250 0v26m0 448v26M0 250h26m448 0h26" />
+                  <circle cx="250" cy="250" r="216" stroke-opacity=".33" />
+                </g>
+                <g stroke="white" fill="none">
+                  <path stroke-width="1.5" d="M162 302L96 368" />
+                  <rect
+                    x="162"
+                    y="226"
+                    width="76"
+                    height="76"
+                    stroke-dasharray="3 3"
+                  />
+                  <path
+                    stroke-width="3"
+                    d="M162 243v-17h17m42 0h17v17m0 42v17h-17m-42 0h-17v-17"
+                  />
+                </g>
+              </svg>
+              <div class="lens"></div>
+              <span class="specimen">TCGA-COAD <b>/</b> ROI 01</span>
+            </div>
+          </div>
+        </div>
+        <div class="wrap" id="features"></div>
+        <section id="show" class="wrap">
+          <div id="demohead"></div>
+          <div id="movie">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster="desktop.jpg"
+              src="walkthrough.mp4"
+            ></video>
+            <p></p>
+          </div>
+          <figure id="demo" aria-label="Parvis 交互演示">
+            <div class="app">
+              <div class="bar">
+                <div class="lights"><b></b><b></b><b></b></div>
+                <img src="parvis.png" alt="" />Parvis <em></em
+                ><span>病理阅片</span><i data-i="ChevronDown"></i>
+                <div class="space"></div>
+                <i data-i="Check"></i><span id="state">已保存</span
+                ><i data-i="History"></i><i data-i="Settings"></i
+                ><button title="显示或隐藏 AI 助手" id="toggle">
+                  <i data-i="PanelRight"></i>
+                </button>
+              </div>
+              <div class="workspace">
+                <div class="rail" aria-hidden="true">
+                  <i data-i="FolderOpen"></i><i data-i="Search"></i
+                  ><i data-i="Layers"></i><i data-i="Activity"></i
+                  ><i data-i="Settings"></i>
+                </div>
+                <div class="viewer">
+                  <div class="tab">
+                    <i data-i="File"></i>TCGA-COAD.svs<i data-i="X"></i>
+                  </div>
+                  <div class="stage">
+                    <div class="plane">
+                      <img
+                        src="field.jpg"
+                        alt="TCGA 结肠腺癌项目中的组织局部"
+                        draggable="false"
+                      />
+                      <svg viewBox="0 0 720 472" aria-label="两处示例轮廓">
+                        <path
+                          pathLength="1"
+                          d="M179 0 Q176 20 191 40 C221 68 223 99 259 119 S319 178 370 199 S438 261 468 245 Q488 231 456 204 C430 170 400 165 385 128 S326 75 307 59 S255 26 236 0"
+                        />
+                        <path
+                          pathLength="1"
+                          d="M163 241 Q149 231 168 217 C190 199 220 219 235 224 S266 243 288 239 C314 241 323 252 334 275 S415 302 412 322 C410 350 350 337 313 315 S281 269 239 263 Q175 261 163 241Z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="tools" aria-hidden="true">
+                      <i data-i="MousePointer2"></i><i data-i="Hand"></i
+                      ><i data-i="Pentagon"></i><i data-i="PenTool"></i
+                      ><i data-i="SquareDashed"></i><em></em
+                      ><i data-i="Undo2"></i><i data-i="Redo2"></i>
+                    </div>
+                    <div class="mini">
+                      <img src="slide.jpg" alt="切片概览" /><b></b>
+                    </div>
+                    <div class="zoom">
+                      <button id="overlay" title="查看原图">
+                        <i data-i="Eye"></i></button
+                      ><em></em
+                      ><button title="缩小" id="less">
+                        <i data-i="Minus"></i></button
+                      ><button title="恢复初始视野" id="factor">100%</button
+                      ><button title="放大" id="more">
+                        <i data-i="Plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <aside>
+                  <div class="tabs">
+                    <span>标注管理</span><strong>AI 助手</strong>
+                    <div class="space"></div>
+                    <i data-i="SquarePen"></i><i data-i="History"></i>
+                  </div>
+                  <div class="chat">
+                    <p class="ask">帮我标出这个视野中的两处腺体。</p>
+                    <div class="bot"><img src="parvis.png" alt="" />Parvis</div>
+                    <p id="reply" aria-live="polite">
+                      已勾画两处候选区域，请核对轮廓与组织边界是否吻合。
+                    </p>
+                    <div id="regions">
+                      <button data-r="0">
+                        <span></span>区域 1<i data-i="Focus"></i></button
+                      ><button data-r="1">
+                        <span></span>区域 2<i data-i="Focus"></i>
+                      </button>
+                    </div>
+                    <div id="actions">
+                      <button id="keep"><i data-i="Check"></i>接受建议</button
+                      ><button id="drop">拒绝</button>
+                    </div>
+                    <button id="again" hidden>
+                      <i data-i="RotateCcw"></i>重新演示
+                    </button>
+                  </div>
+                  <div class="hint">交互演示 · 试试点击区域定位</div>
+                </aside>
+              </div>
+            </div>
+            <figcaption></figcaption>
+          </figure>
+        </section>
+        <div class="wrap" id="learn"></div>
+        <section id="faq" class="wrap"></section>
+      </section>
+      <section id="page" class="wrap" hidden></section>
+    </main>
+    <footer><div class="wrap" id="foot"></div></footer>
+    <dialog aria-labelledby="dl-title"></dialog>
+  </body>
+</html>
